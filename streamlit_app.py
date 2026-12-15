@@ -18,9 +18,9 @@ session = cnx.session()
 #st.stop()
 
 fruit_options = [
-    row["FRUIT_NAME"]
+    (row["FRUIT_NAME"], row["SEARCH_ON"])
     for row in session.sql(
-        "SELECT FRUIT_NAME FROM smoothies.public.fruit_options"
+        "SELECT FRUIT_NAME, SEARCH_ON FROM smoothies.public.fruit_options"
     ).collect()
 ]
 
