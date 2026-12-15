@@ -26,7 +26,7 @@ fruit_options = [
 
 ingredients_List = st.multiselect(
     "Choose up to 5 ingredients:",
-    fruit_options,
+    fruit_options.select(col("FRUIT_NAME")),
     max_selections=5,
 )
 
