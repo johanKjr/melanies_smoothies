@@ -15,10 +15,17 @@ session = cnx.session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 #st.dataframe(data=my_dataframe, use_container_width=True)
 
+fruit_options = [
+    row["FRUIT_NAME"]
+    for row in session.sql(
+        "SELECT FRUIT_NAME FROM smoothies.public.fruit_options"
+    ).collect()
+]
+
 ingredients_List = st.multiselect(
-    'Choose up to 5 ingredients:',
-    my_dataframe,
-    max_selections= 5
+    "Choose up to 5 ingredients:",
+    fruit_options,
+    max_selections=5,
 )
 
 if ingredients_List:
